@@ -1,0 +1,9 @@
+WorkWell Orchestration Skill
+Copyright 2026 iBreve Ltd
+
+This product was developed within the WASABI project (Grant Agreement no.
+101092176), which has received funding from the European Union.
+
+This product is a skill for OpenVoiceOS (OVOS). OVOS and the other
+libraries it depends on are installed separately and are not included in
+this repository.

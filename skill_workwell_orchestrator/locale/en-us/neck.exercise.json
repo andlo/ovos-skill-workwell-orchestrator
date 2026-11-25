@@ -1,0 +1,25 @@
+{
+  "intro": [
+    {"say": "Starting neck exercise.", "wait": "pause"},
+    {"say": "Sit up straight.", "wait": "pause"}
+  ],
+  "first_round": [
+    {"say": "Round {round}. Slowly tilt your head to the right.", "wait": "pause"},
+    {"say": "Hold.", "wait": "hold"},
+    {"say": "Return to center.", "wait": "pause"},
+    {"say": "Now tilt to the left.", "wait": "pause"},
+    {"say": "Hold.", "wait": "hold"},
+    {"say": "Return to center.", "wait": "pause"}
+  ],
+  "round": [
+    {"say": "Round {round}. Tilt to the right.", "wait": "pause"},
+    {"say": "Hold.", "wait": "hold"},
+    {"say": "Return to center.", "wait": "pause"},
+    {"say": "Tilt to the left.", "wait": "pause"},
+    {"say": "Hold.", "wait": "hold"},
+    {"say": "Return to center.", "wait": "pause"}
+  ],
+  "outro": [
+    {"say": "Well done. Neck exercise complete."}
+  ]
+}

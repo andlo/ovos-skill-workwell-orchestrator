@@ -1,0 +1,18 @@
+{
+  "intro": [
+    {"say": "Let's do {rounds} rounds of calm, steady breathing. This can help you improve your concentration.", "wait": "breath_pause"},
+    {"say": "Sit comfortably on your chair, with your back supported.", "wait": "breath_pause"},
+    {"say": "Breathe gently through your nose for four seconds, and breathe out for four.", "wait": "breath_pause"},
+    {"say": "Keep your shoulders relaxed and let your breathing stay comfortable.", "wait": "breath_pause"},
+    {"say": "Let's start.", "wait": "pause"}
+  ],
+  "inhale": 4,
+  "exhale": 4,
+  "breathe_in": "Breathe in for {count}.",
+  "breathe_out": "And now breathe out for {count}.",
+  "lead_in_middle": "One more time. Stay relaxed and focused.",
+  "lead_in_last": "Now the final round.",
+  "outro": [
+    {"say": "Well done!"}
+  ]
+}

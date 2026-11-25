@@ -1,0 +1,21 @@
+{
+  "intro": [
+    {"say": "Starting wrist exercise.", "wait": "pause"},
+    {"say": "Extend your arms in front of you.", "wait": "pause"},
+    {"say": "Rotate both wrists clockwise.", "wait": "pause"},
+    {"say": "One.", "wait": "count"},
+    {"say": "Two.", "wait": "count"},
+    {"say": "Three.", "wait": "count"},
+    {"say": "Now counter-clockwise.", "wait": "pause"},
+    {"say": "One.", "wait": "count"},
+    {"say": "Two.", "wait": "count"},
+    {"say": "Three.", "wait": "count"},
+    {"say": "Now open your hands wide and close again.", "wait": "pause"},
+    {"say": "One.", "wait": "count"},
+    {"say": "Two.", "wait": "count"},
+    {"say": "Three.", "wait": "count"}
+  ],
+  "outro": [
+    {"say": "Well done. You completed the wrist exercise. If you want to continue just say, continue stretching exercises."}
+  ]
+}

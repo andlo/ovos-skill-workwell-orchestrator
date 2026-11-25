@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-skill-workwell-orchestrator"
+version = "0.1.0"
+description = "OpenVoiceOS skill that coordinates voice-driven exercises, breathing exercises and break reminders"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "iBreve Ltd" }]
+keywords = ["ovos", "openvoiceos", "skill", "voice assistant", "wellbeing"]
+dependencies = [
+    "ovos-workshop>=1.0.0",
+    "ovos-bus-client",
+    "ovos-config",
+    "ovos-utils",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+    "padacioso",
+]
+
+[project.entry-points."opm.skill"]
+"skill-workwell-orchestrator" = "skill_workwell_orchestrator:WorkWellOrchestratorSkill"
+
+[project.entry-points."ovos.plugin.skill"]
+"skill-workwell-orchestrator" = "skill_workwell_orchestrator:WorkWellOrchestratorSkill"
+
+[tool.setuptools.packages.find]
+include = ["skill_workwell_orchestrator*"]
+
+[tool.setuptools.package-data]
+skill_workwell_orchestrator = ["locale/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
