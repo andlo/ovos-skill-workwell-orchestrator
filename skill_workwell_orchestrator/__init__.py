@@ -38,6 +38,8 @@ from .numbers import number_to_words, words_to_number
 from .timed_actions import TimedActionManager
 
 BREAK_REMINDER = "break_reminder"
+IMAGE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "gui", "images")
 _FALSE_WORDS = ("false", "0", "no", "off", "")
 
 
@@ -63,6 +65,8 @@ class WorkWellOrchestratorSkill(OVOSSkill):
         self._question_open = False
         self._routine_active = False
         self._exercise_flow_active = False
+        self._routine_name = None
+        self._image_shown = False
         self._timed_action_lock = threading.Lock()
 
         # Rewording hook: replace this attribute, name a function in the
@@ -88,6 +92,7 @@ class WorkWellOrchestratorSkill(OVOSSkill):
             speak=lambda text: self.speak(text),
             sleep=lambda seconds: self._sleep(seconds),
             seconds=self._number_setting,
+            show=self._show_step,
         )
 
         self._register_configured_timed_actions()
@@ -177,6 +182,63 @@ class WorkWellOrchestratorSkill(OVOSSkill):
         if minutes == 1:
             return "every minute"
         return f"every {minutes} minutes"
+
+    # ------------------------------------------------------------------
+    # Illustrations
+    # ------------------------------------------------------------------
+
+    def _image_path(self, image):
+        """Full path of an illustration in gui/images, or None."""
+        if not image:
+            return None
+        path = os.path.join(IMAGE_DIR, os.path.basename(str(image)))
+        if not os.path.isfile(path):
+            self.log.warning("WorkWell: no illustration named %s", image)
+            return None
+        return path
+
+    def _show_step(self, image, text, seconds):
+        """Tell screens that a step starts.
+
+        Every step is sent on the bus as `workwell.step`, so any screen
+        (the OVOS GUI, a dashboard, a phone) can follow along. `image` is
+        only set when the step changes the illustration; otherwise the
+        last one stays. With the setting `show_images` on, the image is
+        also shown on the OVOS GUI.
+        """
+        path = self._image_path(image)
+        self.bus.emit(Message("workwell.step", {
+            "routine": self._routine_name,
+            "text": text,
+            "image": path,
+            "wait_seconds": seconds,
+        }))
+        if path and self._flag("show_images"):
+            try:
+                self.gui.show_image("file://" + path,
+                                    fill="PreserveAspectFit",
+                                    background_color="#000000",
+                                    override_idle=True)
+                self._image_shown = True
+            except Exception:
+                self.log.exception("WorkWell: could not show %s", path)
+
+    def _start_routine(self, name):
+        self._routine_name = name
+        self._routine_active = True
+
+    def _end_routine(self):
+        """Release the screen and tell listeners the routine is over."""
+        self._routine_active = False
+        self.bus.emit(Message("workwell.routine.end",
+                              {"routine": self._routine_name}))
+        self._routine_name = None
+        if self._image_shown:
+            self._image_shown = False
+            try:
+                self.gui.release()
+            except Exception:
+                self.log.exception("WorkWell: could not release the GUI")
 
     # ------------------------------------------------------------------
     # Extension points
@@ -368,13 +430,13 @@ class WorkWellOrchestratorSkill(OVOSSkill):
 
             rounds = (self._int_setting(f"{region}_rounds")
                       if f"{region}_rounds" in DEFAULT_SETTINGS else 1)
-            self._routine_active = True
+            self._start_routine(region)
             try:
                 self._log_event("exercise_started", region=region)
                 self._runner.run_exercise(script, rounds)
                 self._log_event("exercise_completed", region=region)
             finally:
-                self._routine_active = False
+                self._end_routine()
         finally:
             self._exercise_flow_active = False
 
@@ -414,14 +476,14 @@ class WorkWellOrchestratorSkill(OVOSSkill):
             self.log.error("WorkWell: no step file for breathing %s", mode)
             return
 
-        self._routine_active = True
+        self._start_routine(f"breathing.{mode}")
         try:
             self._log_event("breathing_started", mode=mode)
             self._runner.run_breathing(
                 script, self._int_setting("breathing_rounds"))
             self._log_event("breathing_completed", mode=mode)
         finally:
-            self._routine_active = False
+            self._end_routine()
 
     # ------------------------------------------------------------------
     # Break reminders

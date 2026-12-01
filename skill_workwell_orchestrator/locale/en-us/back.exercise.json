@@ -1,21 +1,21 @@
 {
   "intro": [
-    {"say": "Starting back exercise.", "wait": "pause"},
+    {"say": "Starting back exercise.", "wait": "pause", "image": "seated_side.svg"},
     {"say": "Sit at the edge of your seat and place your hands on your knees.", "wait": "pause"}
   ],
   "first_round": [
-    {"say": "Round {round}. Slowly round your back.", "wait": "pause"},
+    {"say": "Round {round}. Slowly round your back.", "wait": "pause", "image": "back_round.svg"},
     {"say": "Hold.", "wait": "hold"},
-    {"say": "Now gently arch forward.", "wait": "pause"},
+    {"say": "Now gently arch forward.", "wait": "pause", "image": "back_arch.svg"},
     {"say": "Hold.", "wait": "hold"},
-    {"say": "Return to center.", "wait": "pause"}
+    {"say": "Return to center.", "wait": "pause", "image": "seated_side.svg"}
   ],
   "round": [
-    {"say": "Round {round}. Round your back.", "wait": "pause"},
+    {"say": "Round {round}. Round your back.", "wait": "pause", "image": "back_round.svg"},
     {"say": "Hold.", "wait": "hold"},
-    {"say": "Arch forward.", "wait": "pause"},
+    {"say": "Arch forward.", "wait": "pause", "image": "back_arch.svg"},
     {"say": "Hold.", "wait": "hold"},
-    {"say": "Return to center.", "wait": "pause"}
+    {"say": "Return to center.", "wait": "pause", "image": "seated_side.svg"}
   ],
   "outro": [
     {"say": "Well done. Back exercise complete."}

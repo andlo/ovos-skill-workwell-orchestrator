@@ -35,7 +35,7 @@ test = [
 include = ["skill_workwell_orchestrator*"]
 
 [tool.setuptools.package-data]
-skill_workwell_orchestrator = ["locale/**/*"]
+skill_workwell_orchestrator = ["locale/**/*", "gui/**/*", "settingsmeta.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

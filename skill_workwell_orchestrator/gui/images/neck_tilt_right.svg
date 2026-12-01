@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>
+.blink { animation: blink 6s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.35); } 96% { transform: scaleY(1); } }
+
+.head { transform-box: view-box; transform-origin: 200px 180px;
+  animation: tilt 1.6s ease-in-out forwards; }
+@keyframes tilt { from { transform: rotate(0deg); } to { transform: rotate(24deg); } }
+.cue { opacity: 0; animation: cue .6s 1.2s ease-out forwards; }
+@keyframes cue { to { opacity: 1; } }
+</style><g stroke="#555" stroke-width="9"><path d="M122 304H278M138 304V382M262 304V382"/></g><g stroke="#fff" stroke-width="9" fill="#000"><rect x="150" y="294" width="44" height="32" rx="15"/><rect x="206" y="294" width="44" height="32" rx="15"/><path d="M166 326V372M234 326V372M152 375H178M222 375H248"/></g><path d="M158 300C154 270 150 242 152 226Q154 206 176 202H224Q246 206 248 226C250 242 246 270 242 300Z" fill="#000" stroke="#fff" stroke-width="9"/><g stroke="#fff" stroke-width="9"><path d="M154 216C118 240 120 290 164 304M246 216C282 240 280 290 236 304"/></g><g fill="#fff"><circle cx="168" cy="305" r="7"/><circle cx="232" cy="305" r="7"/></g><path d="M200 202V176" stroke="#fff" stroke-width="12"/><path class="cue" d="M188 200Q166 196 148 206" stroke="#22a7f0" stroke-width="8" opacity=".9"/><g class="head"><circle cx="200" cy="128" r="46" fill="#000" stroke="#fff" stroke-width="8.0"/><g class="blink"><circle cx="183.0" cy="124.0" r="9.0" stroke="#555" stroke-width="5.0"/><path d="M174.0 124.0a9.0 9.0 0 0 1 18.0 0" stroke="#fff" stroke-width="5.0"/></g><g class="blink"><circle cx="217.0" cy="124.0" r="9.0" stroke="#555" stroke-width="5.0"/><path d="M208.0 124.0a9.0 9.0 0 0 1 18.0 0" stroke="#fff" stroke-width="5.0"/></g><path d="M190.0 146.0q10.0 7.0 20.0 0" stroke="#fff" stroke-width="5.0"/></g><g class="cue" stroke="#22a7f0" stroke-width="7"><path d="M200.0 58.0A122 122 0 0 1 261.0 74.3"/><path d="M242.1 75.0L261.0 74.3L252.1 57.7"/></g></svg>

@@ -1,23 +1,23 @@
 {
   "intro": [
-    {"say": "Starting neck exercise.", "wait": "pause"},
+    {"say": "Starting neck exercise.", "wait": "pause", "image": "neck_center.svg"},
     {"say": "Sit up straight.", "wait": "pause"}
   ],
   "first_round": [
-    {"say": "Round {round}. Slowly tilt your head to the right.", "wait": "pause"},
+    {"say": "Round {round}. Slowly tilt your head to the right.", "wait": "pause", "image": "neck_tilt_right.svg"},
     {"say": "Hold.", "wait": "hold"},
-    {"say": "Return to center.", "wait": "pause"},
-    {"say": "Now tilt to the left.", "wait": "pause"},
+    {"say": "Return to center.", "wait": "pause", "image": "neck_center.svg"},
+    {"say": "Now tilt to the left.", "wait": "pause", "image": "neck_tilt_left.svg"},
     {"say": "Hold.", "wait": "hold"},
-    {"say": "Return to center.", "wait": "pause"}
+    {"say": "Return to center.", "wait": "pause", "image": "neck_center.svg"}
   ],
   "round": [
-    {"say": "Round {round}. Tilt to the right.", "wait": "pause"},
+    {"say": "Round {round}. Tilt to the right.", "wait": "pause", "image": "neck_tilt_right.svg"},
     {"say": "Hold.", "wait": "hold"},
-    {"say": "Return to center.", "wait": "pause"},
-    {"say": "Tilt to the left.", "wait": "pause"},
+    {"say": "Return to center.", "wait": "pause", "image": "neck_center.svg"},
+    {"say": "Tilt to the left.", "wait": "pause", "image": "neck_tilt_left.svg"},
     {"say": "Hold.", "wait": "hold"},
-    {"say": "Return to center.", "wait": "pause"}
+    {"say": "Return to center.", "wait": "pause", "image": "neck_center.svg"}
   ],
   "outro": [
     {"say": "Well done. Neck exercise complete."}

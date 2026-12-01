@@ -32,6 +32,11 @@ Exercise file layout::
 In round texts ``{round}`` is replaced by the round number as a word and
 ``{rounds}`` by the total number of rounds.
 
+A step can also name an illustration, ``"image": "neck_tilt_right.svg"``,
+from the skill's ``gui/images`` folder. It is shown when the step starts and
+stays until a later step names another one, so a "Hold." step keeps showing
+the pose before it. The images have no text, so every language can use them.
+
 Breathing file layout::
 
     {
@@ -41,7 +46,10 @@ Breathing file layout::
       "breathe_out": "And now breathe out for {count}.",
       "lead_in_middle": "One more time.",
       "lead_in_last": "Now the final round.",
-      "outro": [ ... ]
+      "outro": [ ... ],
+      "image_rest": "breathe_rest.svg",   # optional illustrations: before and
+      "image_in": "breathe_in_4.svg",     # between the rounds, breathing in
+      "image_out": "breathe_out_6.svg"    # and breathing out
     }
 """
 
@@ -55,16 +63,21 @@ from .numbers import number_to_words
 
 
 class RoutineRunner:
-    def __init__(self, speak, sleep, seconds):
+    def __init__(self, speak, sleep, seconds, show=None):
         """
         Args:
             speak: callable taking the text to speak.
             sleep: callable taking a number of seconds to wait.
             seconds: callable taking a settings key, returning seconds.
+            show: optional callable ``show(image, text, seconds)`` called as
+                each step starts, before it is spoken. ``image`` is the
+                step's illustration or None; ``seconds`` is the wait after
+                the text.
         """
         self._speak = speak
         self._sleep = sleep
         self._seconds = seconds
+        self._show = show or (lambda image, text, seconds: None)
 
     def wait_seconds(self, wait):
         """Resolve a ``wait`` value (label, number or None) to seconds."""
@@ -78,8 +91,10 @@ class RoutineRunner:
 
     def run_steps(self, steps, **values):
         for step in steps:
-            self._speak(step["say"].format(**values))
+            text = step["say"].format(**values)
             seconds = self.wait_seconds(step.get("wait"))
+            self._show(step.get("image"), text, seconds)
+            self._speak(text)
             if seconds > 0:
                 self._sleep(seconds)
 
@@ -110,6 +125,7 @@ class RoutineRunner:
     def _count(self, total):
         count_seconds = self._seconds("breath_count_seconds")
         for number in range(1, total + 1):
+            self._show(None, str(number), count_seconds)
             self._speak(str(number))
             self._sleep(count_seconds)
 
@@ -117,13 +133,19 @@ class RoutineRunner:
         inhale = script["inhale"]
         exhale = script["exhale"]
         if lead_in:
+            pause = self._seconds("breathing_pause_seconds")
+            self._show(script.get("image_rest"), lead_in, pause)
             self._speak(lead_in)
-            self._sleep(self._seconds("breathing_pause_seconds"))
-        self._speak(script["breathe_in"].format(count=inhale))
+            self._sleep(pause)
+        text = script["breathe_in"].format(count=inhale)
+        self._show(script.get("image_in"), text, BREATH_ANNOUNCE_GAP_SECONDS)
+        self._speak(text)
         self._sleep(BREATH_ANNOUNCE_GAP_SECONDS)
         self._count(inhale)
         self._sleep(BREATH_PHASE_GAP_SECONDS)
-        self._speak(script["breathe_out"].format(count=exhale))
+        text = script["breathe_out"].format(count=exhale)
+        self._show(script.get("image_out"), text, BREATH_ANNOUNCE_GAP_SECONDS)
+        self._speak(text)
         self._sleep(BREATH_ANNOUNCE_GAP_SECONDS)
         self._count(exhale)
         self._sleep(BREATH_ROUND_END_SECONDS)

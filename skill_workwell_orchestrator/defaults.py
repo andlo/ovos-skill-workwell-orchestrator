@@ -36,6 +36,9 @@ DEFAULT_SETTINGS = {
     "back_rounds": 3,
     "breathing_rounds": 3,
 
+    # Screen: show an illustration of each step on the OVOS GUI
+    "show_images": True,
+
     # Conversation handling
     "unhandled_grace_seconds": 3,
     "end_session_delay_seconds": 4,

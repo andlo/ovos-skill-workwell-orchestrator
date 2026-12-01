@@ -1,16 +1,16 @@
 {
   "intro": [
-    {"say": "Starting wrist exercise.", "wait": "pause"},
-    {"say": "Extend your arms in front of you.", "wait": "pause"},
-    {"say": "Rotate both wrists clockwise.", "wait": "pause"},
+    {"say": "Starting wrist exercise.", "wait": "pause", "image": "seated_side.svg"},
+    {"say": "Extend your arms in front of you.", "wait": "pause", "image": "wrist_extend.svg"},
+    {"say": "Rotate both wrists clockwise.", "wait": "pause", "image": "wrist_rotate_cw.svg"},
     {"say": "One.", "wait": "count"},
     {"say": "Two.", "wait": "count"},
     {"say": "Three.", "wait": "count"},
-    {"say": "Now counter-clockwise.", "wait": "pause"},
+    {"say": "Now counter-clockwise.", "wait": "pause", "image": "wrist_rotate_ccw.svg"},
     {"say": "One.", "wait": "count"},
     {"say": "Two.", "wait": "count"},
     {"say": "Three.", "wait": "count"},
-    {"say": "Now open your hands wide and close again.", "wait": "pause"},
+    {"say": "Now open your hands wide and close again.", "wait": "pause", "image": "wrist_open_close.svg"},
     {"say": "One.", "wait": "count"},
     {"say": "Two.", "wait": "count"},
     {"say": "Three.", "wait": "count"}

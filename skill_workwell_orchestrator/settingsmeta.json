@@ -1,0 +1,167 @@
+{
+  "skillMetadata": {
+    "sections": [
+      {
+        "name": "Screen",
+        "fields": [
+          {
+            "name": "show_images",
+            "type": "checkbox",
+            "label": "Show an illustration of each step on the screen",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "name": "Break reminders",
+        "fields": [
+          {
+            "name": "break_interval_default_minutes",
+            "type": "number",
+            "label": "Default break interval (minutes)",
+            "value": "30"
+          },
+          {
+            "name": "timed_action_retry_seconds",
+            "type": "number",
+            "label": "Retry a reminder that had to wait after (seconds)",
+            "value": "20"
+          }
+        ]
+      },
+      {
+        "name": "Rounds",
+        "fields": [
+          {
+            "name": "neck_rounds",
+            "type": "number",
+            "label": "Rounds of the neck exercise",
+            "value": "3"
+          },
+          {
+            "name": "back_rounds",
+            "type": "number",
+            "label": "Rounds of the back exercise",
+            "value": "3"
+          },
+          {
+            "name": "breathing_rounds",
+            "type": "number",
+            "label": "Rounds of the breathing exercises",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "name": "Timing",
+        "fields": [
+          {
+            "name": "step_pause_seconds",
+            "type": "number",
+            "label": "Pause after an instruction (seconds)",
+            "value": "2"
+          },
+          {
+            "name": "hold_seconds",
+            "type": "number",
+            "label": "Hold a position (seconds)",
+            "value": "3"
+          },
+          {
+            "name": "count_seconds",
+            "type": "number",
+            "label": "Pause after each count in the wrist exercise (seconds)",
+            "value": "3"
+          },
+          {
+            "name": "breathing_pause_seconds",
+            "type": "number",
+            "label": "Pause between breathing instructions (seconds)",
+            "value": "1"
+          },
+          {
+            "name": "breath_count_seconds",
+            "type": "number",
+            "label": "Pause after each breath count (seconds)",
+            "value": "1"
+          },
+          {
+            "name": "list_pause_seconds",
+            "type": "number",
+            "label": "Pause between lines of help and menus (seconds)",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "name": "Conversation",
+        "fields": [
+          {
+            "name": "unhandled_grace_seconds",
+            "type": "number",
+            "label": "Wait before saying a command was not understood (seconds)",
+            "value": "3"
+          },
+          {
+            "name": "end_session_delay_seconds",
+            "type": "number",
+            "label": "Wait before ending the session (seconds)",
+            "value": "4"
+          },
+          {
+            "name": "voice_change_settle_seconds",
+            "type": "number",
+            "label": "Wait after changing the voice (seconds)",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "name": "Event log",
+        "fields": [
+          {
+            "name": "event_log_enabled",
+            "type": "checkbox",
+            "label": "Keep a local event log",
+            "value": "true"
+          },
+          {
+            "name": "event_log_unrecognised_text",
+            "type": "checkbox",
+            "label": "Write commands that were not understood into the log",
+            "value": "true"
+          },
+          {
+            "name": "event_log_path",
+            "type": "text",
+            "label": "Log file (empty: the skill's data folder)",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "name": "Advanced",
+        "fields": [
+          {
+            "name": "reword_hook_enabled",
+            "type": "checkbox",
+            "label": "Reword proactive messages with a hook",
+            "value": "false"
+          },
+          {
+            "name": "reword_hook",
+            "type": "text",
+            "label": "Rewording hook (package.module:function)",
+            "value": ""
+          },
+          {
+            "name": "lists_note",
+            "type": "label",
+            "label": "The timed actions and the voices for \"change voice\" are lists: edit them with Edit as JSON (timed_actions, voice_options).",
+            "value": ""
+          }
+        ]
+      }
+    ]
+  }
+}

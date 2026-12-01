@@ -1,6 +1,6 @@
 {
   "intro": [
-    {"say": "Let's do {rounds} rounds of a prolonged-exhale breathing exercise. This can help reduce stress and promote relaxation.", "wait": "breath_pause"},
+    {"say": "Let's do {rounds} rounds of a prolonged-exhale breathing exercise. This can help reduce stress and promote relaxation.", "wait": "breath_pause", "image": "breathe_rest.svg"},
     {"say": "Sit comfortably on your chair, with your back supported.", "wait": "breath_pause"},
     {"say": "Breathe in gently through your nose for four seconds, and breathe out slowly for six.", "wait": "breath_pause"},
     {"say": "Keep your shoulders relaxed.", "wait": "breath_pause"},
@@ -14,5 +14,8 @@
   "lead_in_last": "Now the final round.",
   "outro": [
     {"say": "Well done!"}
-  ]
+  ],
+  "image_rest": "breathe_rest.svg",
+  "image_in": "breathe_in_4.svg",
+  "image_out": "breathe_out_6.svg"
 }

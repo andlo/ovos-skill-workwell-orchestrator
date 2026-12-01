@@ -17,6 +17,7 @@ The skill provides a local voice interaction layer for wellbeing activities. It 
 - [Voice commands](#voice-commands)
 - [Settings](#settings)
 - [Changing exercise texts and timing](#changing-exercise-texts-and-timing)
+- [Illustrations](#illustrations)
 - [Extension points](#extension-points)
 - [Testing](#testing)
 - [Event log](#event-log)
@@ -33,6 +34,7 @@ The skill provides a local voice interaction layer for wellbeing activities. It 
 - **Status, voice change and end of session.**
 - **Timed-action coordination.** Break reminders and any additional timed action share one lock. A timed action that becomes due while a question is open, or while another timed action runs, is retried after a short delay. A timed action that becomes due during an exercise is skipped for that round.
 - **A local event log** (see [Event log](#event-log)).
+- **Illustrations on a screen.** On a device with a screen, each step shows a small animated drawing of the movement (see [Illustrations](#illustrations)). Without a screen the skill works as before.
 
 Spoken texts are stored in the locale folder, and timings and other values are skill settings, so both can be changed without editing the code.
 
@@ -91,6 +93,8 @@ If a command matches no intent, the skill speaks a short reply that points to "h
 
 All settings are optional. Values that are missing, of the wrong type or negative fall back to the default.
 
+The settings are described in `settingsmeta.json`, so they can be changed in [ovos-control-panel](https://github.com/OpenVoiceOS/ovos-control-panel) or any other interface that reads it. The two lists, `timed_actions` and `voice_options`, are edited as JSON.
+
 | Setting | Default | Meaning |
 |---|---|---|
 | `break_interval_default_minutes` | 30 | Interval used when the answer is "default". |
@@ -104,6 +108,7 @@ All settings are optional. Values that are missing, of the wrong type or negativ
 | `neck_rounds` | 3 | Rounds in the neck exercise. |
 | `back_rounds` | 3 | Rounds in the back exercise. |
 | `breathing_rounds` | 3 | Rounds in each breathing exercise. |
+| `show_images` | true | Shows an illustration of each step on the OVOS GUI. The `workwell.step` bus messages are sent either way. |
 | `unhandled_grace_seconds` | 3 | Wait before an utterance counts as not understood. |
 | `end_session_delay_seconds` | 4 | Wait between the goodbye and the `workwell.session.end` message. |
 | `voice_change_settle_seconds` | 1 | Wait between changing the voice and announcing it. |
@@ -145,6 +150,32 @@ Each step has a `say` text and a `wait`. The `wait` is either a timing label tha
 An exercise file has an `intro`, an optional `first_round`, a `round` that is repeated for each round, and an `outro`. In round texts, `{round}` is replaced by the round number as a word and `{rounds}` by the number of rounds. A new exercise region needs a step file (`<region>.exercise.json`), a vocabulary file (`exercise.<region>.voc`), the region name in `_match_exercise_region` and, if it has rounds, a `<region>_rounds` entry in `defaults.py`.
 
 OVOS speaks queued sentences one after the other and waits a limited time for the speech to finish before it listens again. Short sentences before a question keep the question from being cut off.
+
+## Illustrations
+
+<p align="center">
+  <img src="docs/images/illustrations.svg" alt="Line drawings of a seated figure with a round face: tilting the head, rounding the back, wrists circling, arms stretched out, and a breathing circle." width="760">
+</p>
+
+Every exercise step can show a drawing of the movement. The drawings are small animated SVG files in `skill_workwell_orchestrator/gui/images/`: white lines on a dark screen, with blue for the movement and for where the stretch is felt. They contain no text, so every language uses the same files. The figure faces the user like a mirror: when the skill says "tilt to the right", the figure tilts towards the right of the screen.
+
+A step names its drawing with `image`. The drawing stays until a later step names another one, so a "Hold." step keeps showing the pose before it:
+
+```json
+{"say": "Round {round}. Slowly tilt your head to the right.", "wait": "pause", "image": "neck_tilt_right.svg"},
+{"say": "Hold.", "wait": "hold"}
+```
+
+The breathing files name a drawing for the rest between rounds, for breathing in and for breathing out (`image_rest`, `image_in`, `image_out`). The breathing circle grows or shrinks once over the counted seconds and then stays, so it keeps pace with the counting even when speech takes a little longer.
+
+On the OVOS GUI the drawing is shown with `show_image` and released when the routine ends. For other screens, the skill sends each step on the message bus:
+
+| Message | Data |
+|---|---|
+| `workwell.step` | `routine` (`neck`, `back`, `wrist`, `breathing.stress`, `breathing.focus`), `text` (what is spoken), `image` (full path of the drawing when the step changes it, else `null`), `wait_seconds` (pause after the text) |
+| `workwell.routine.end` | `routine` |
+
+The drawings are made by `scripts/make_images.py`, so new ones get the same style. Change or add a drawing there and run `python scripts/make_images.py --preview` (it also redraws the picture above); a test checks that the files match the script. The face is the one of [Emkay](https://emkay.ai), OpenVoiceOS in a browser, which the drawings were first made for.
 
 ## Extension points
 
